@@ -527,6 +527,56 @@ main{position:relative;z-index:1}
 .quick .k,.quick .v{background:none;border:0;padding:0;border-radius:0}
 .quick .k{font-size:12.5px;letter-spacing:0;line-height:1.4}
 .quick .v{font-size:15.5px;font-weight:600;line-height:1.45;font-variant-numeric:tabular-nums}
+/* ---------- หน้าโหลดแอป (ออกแบบใหม่) ---------- */
+.apx-hero .wrap{padding-block:clamp(24px,4vw,44px) 16px;display:grid;gap:8px}
+.apx-hero h1{font-family:var(--f-display);font-size:clamp(24px,3.4vw,34px);font-weight:600;line-height:1.3;margin:0}
+.apx-hero p{margin:0;color:var(--muted);font-size:15.5px}
+.apx-hero .wrap>*{min-width:0}
+.apx-bar{min-width:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.apx-seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.apx-seg::-webkit-scrollbar{display:none}
+.apx-seg button{flex:none;border:0;background:none;color:var(--muted);padding:8px 14px;min-height:40px;border-radius:8px;font-weight:500;transition:background .15s,color .15s}
+.apx-seg button:hover{color:var(--ink)}
+.apx-seg button.on{background:var(--ink);color:var(--bg);font-weight:600}
+.apx-search{flex:0 1 260px;min-width:180px;margin-left:auto;min-height:48px;border-radius:12px}
+@media (max-width:720px){.apx-search{flex:1 1 100%;margin-left:0}}
+.apx-wrap{display:grid;gap:16px;padding-top:8px}
+.apx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px;align-items:start}
+.apx-grid.one{grid-template-columns:minmax(0,560px)}
+.apx{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:16px;scroll-margin-top:80px}
+.apx.internal{border-color:var(--accent)}
+.apx-head{display:flex;gap:16px;align-items:center}
+.apx-ico{width:64px;height:64px;border-radius:16px;flex:none;display:grid;place-items:center;overflow:hidden;position:relative;color:#fff;font-family:var(--f-display);font-weight:600;font-size:20px}
+.apx-ico i{font-style:normal}.apx-ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.apx-t{min-width:0;display:grid;gap:2px}
+.apx-t h2{font-family:var(--f-display);font-size:20px;font-weight:600;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.apx-t p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.apx-meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.apx-tag{border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:0 6px;font-size:12px}
+.apx-get{display:grid;gap:10px}
+.apx-dl{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--paper-2);transition:border-color .15s,background .15s}
+.apx-dl:hover{border-color:var(--muted)}
+.apx-dl span{display:grid;line-height:1.35}.apx-dl b{font-weight:600;font-size:14.5px}.apx-dl small{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.apx-dl.primary{min-height:56px;padding:10px 18px;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.apx-dl.primary b{font-size:16px}.apx-dl.primary small{color:inherit;opacity:.72}
+.apx-dl.primary:hover{opacity:.9}
+.apx-dl:active{transform:scale(.985)}
+.apx-others{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.apx-others>span{font-size:13px;color:var(--muted)}
+.apx-note{margin:0;font-size:13px;color:var(--muted)}
+.apx-desc{display:grid;gap:12px;font-size:14.5px;line-height:1.65}
+.apx-shots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.apx-shots img{height:180px;border-radius:10px;border:1px solid var(--line);flex:none;cursor:zoom-in}
+.apx-more{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.apx-more h3{font-family:var(--f-body);font-size:14px;font-weight:600;margin:0 0 8px}
+.apx-more summary{cursor:pointer;font-size:14px;font-weight:600;min-height:32px;display:flex;align-items:center}
+.apx-more ul{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:2px}
+.apx-list{display:grid;gap:8px}
+.apx-foot{border-top:1px solid var(--line);padding-top:10px;margin-top:-4px}
+.apx-share{border:0;background:none;color:var(--muted);font-size:13px;padding:6px 0;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.apx-share:hover{color:var(--ink)}
+.apx-help{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:4px 16px;font-size:14.5px}
+.apx-help summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.apx-help ol{margin:0 0 8px;padding-left:20px;color:var(--muted)}.apx-help p{margin:0 0 12px;color:var(--muted)}
 /* ป้ายหัวข้อเล็ก: ไม่ใช้ตัวพิมพ์ใหญ่เว้นช่องไฟ */
 .eyebrow{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
 .chip{letter-spacing:0;font-size:12px;padding:2px 9px}
@@ -3231,23 +3281,34 @@ const apDate=s=>{ if(!s) return ""; const d=new Date(s); if(isNaN(d)) return s; 
 const apLink=id=>(S.url||location.origin+location.pathname)+"?v=apps&app="+encodeURIComponent(id);
 const apDev=()=>{ const ua=navigator.userAgent; if(/android/i.test(ua)) return "android"; if(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)) return "ios"; if(/windows/i.test(ua)) return "windows"; if(/macintosh/i.test(ua)) return "mac"; return ""; };
 async function apLoad(){ const P=S.AP; P.loading=true; try{ const d=await run("getPublicApps",P.team||"",P.only||""); P.apps=(d&&d.apps)||[]; P.isTeam=!!(d&&d.team); P.title=d.title||""; P.line=d.line||""; P.loaded=true; }catch(err){ P.err=errMsg(err); } P.loading=false; render(); }
+const AP_DL=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`;
 function apCard(a,n,dev){
-  const have=Object.keys(AP_PLAT).filter(p=>a[p]), miss=Object.keys(AP_PLAT).filter(p=>!a[p]);
+  const have=Object.keys(AP_PLAT).filter(p=>a[p]);
   const notes=String(a.notes||"").split(/\r?\n/).map(s=>s.replace(/^[-•*]\s*/,"").trim()).filter(Boolean);
-  const isNew=a.date&&(Date.now()-new Date(a.date).getTime())<21*864e5;
-  const dlBtn=p=>{ const f=a[p]; if(!f) return ""; const mine=dev===p; const label=AP_PLAT[p].l+" · "+(p==="ios"&&f.link?"App Store":apExt(f.name||"")||AP_PLAT[p].sub||"ดาวน์โหลด"); return `<a class="btn ${mine?"primary":""}" href="${esc(f.url)}" target="_blank" rel="noopener" data-ap-hit="${esc(a.id)}|${p}" style="justify-content:flex-start">⬇ ${esc(label)}<span style="margin-left:auto;font-size:12px;opacity:.8">${f.size?apMB(f.size):(f.link?"↗":"")}</span></a>`; };
+  const main=(dev&&a[dev])?dev:have[0];
+  const solo=!!(S.AP&&S.AP.only);
+  const btn=(p,primary)=>{ const f=a[p]; const kind=p==="ios"&&f.link?"App Store":(apExt(f.name||"")||"").replace(".","").toUpperCase(); const info=[kind,f.size?apMB(f.size):""].filter(Boolean).join(" · ");
+    return `<a class="apx-dl ${primary?"primary":""}" href="${esc(f.url)}" target="_blank" rel="noopener" data-ap-hit="${esc(a.id)}|${p}">${AP_DL}<span><b>${primary?"ดาวน์โหลดสำหรับ ":""}${esc(AP_PLAT[p].l)}</b>${info?`<small>${esc(info)}</small>`:""}</span></a>`; };
+  const meta=[a.version?"เวอร์ชัน "+a.version:"",a.date?"อัปเดต "+apDate(a.date):""].filter(Boolean).join(" · ");
   const man=(a.manuals||[]).map(m=>{ const pdf=/\.pdf|drive\.google/i.test(m.url)||m.size; return `<a class="ap-item" href="${esc(m.url)}" target="_blank" rel="noopener"><span class="ap-ft ${pdf?"pdf":"web"}">${pdf?"PDF":"WEB"}</span><span class="ap-tx"><b>${esc(m.label)}</b><span>${m.size?apMB(m.size):"เปิดหน้าเว็บ"}</span></span></a>`; }).join("");
   const clips=(a.clips||[]).map(c=>{ const id=apYt(c.url); return `<a class="ap-item" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="ap-th">${id?`<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy">`:""}<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="ap-tx"><b>${esc(c.label)}</b><span>${id?"YouTube":"เปิดคลิป"}</span></span></a>`; }).join("");
-  return `<article class="ap-app ${a.internal&&!(S.AP&&S.AP.only)?"internal":""}" id="app-${esc(a.id)}">
-    <div class="ap-h"><span class="ap-num">${n}</span><span class="ap-ico" style="background:${AP_COLORS[a.color]||AP_COLORS.blue}">${a.icon?`<img src="${esc(imgUrl(a.icon))}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(apInit(a.name))}</span>
-      <div class="ap-t"><b>${esc(a.name)}</b><span>${esc(a.short||"")}</span></div>
-      <div class="ap-tags">${a.internal&&!(S.AP&&S.AP.only)?`<span class="chip" style="border-color:var(--accent);color:var(--accent)">🔒 ภายใน · ทีม/ช่าง</span>`:""}${a.version?`<span class="chip mono">v${esc(a.version)}</span>`:""}${a.date?`<span class="chip">${esc(apDate(a.date))}</span>`:""}${isNew&&notes[0]?`<span class="chip ok">ใหม่: ${esc(notes[0])}</span>`:""}<button class="btn small" data-ap-copy="${esc(apLink(a.id)+(a.internal&&S.AP&&S.AP.team?"&team="+encodeURIComponent(S.AP.team):""))}" title="คัดลอกลิงก์หน้านี้เฉพาะแอปนี้">🔗 คัดลอกลิงก์แอปนี้</button></div></div>
-    ${a.desc||(a.images||[]).length?`<div class="ap-desc">${a.desc?`<div class="ap-desc-t">${linkify(a.desc).replace(/\n/g,"<br>")}</div>`:""}${(a.images||[]).length?`<div class="ap-imgs">${(a.images||[]).map(im=>`<a href="${esc(imgUrl(im))}" target="_blank" rel="noopener"><img src="${esc(imgUrl(im))}" alt="" loading="lazy"></a>`).join("")}</div>`:""}</div>`:""}
-    <div class="ap-cols">
-      <section class="ap-col"><div class="ap-colh"><i style="background:var(--accent)">①</i><b>ดาวน์โหลด</b>${have.length?"":`<small>ยังไม่มีไฟล์</small>`}</div>${have.map(dlBtn).join("")}${notes.length?`<details class="ap-new"><summary>มีอะไรใหม่${a.version?" ใน v"+esc(a.version):""}</summary><ul>${notes.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></details>`:""}</section>
-      <section class="ap-col"><div class="ap-colh"><i style="background:var(--amber)">②</i><b>คู่มือ</b><small>${(a.manuals||[]).length?(a.manuals||[]).length+" ไฟล์":""}</small></div>${man||`<div class="ap-none">ยังไม่มีคู่มือ</div>`}</section>
-      <section class="ap-col"><div class="ap-colh"><i style="background:var(--warn)">③</i><b>คลิปสอน</b><small>${(a.clips||[]).length?(a.clips||[]).length+" คลิป":""}</small></div>${clips||`<div class="ap-none">ยังไม่มีคลิป</div>`}</section>
-    </div></article>`;
+  return `<article class="apx ${a.internal&&!solo?"internal":""}" id="app-${esc(a.id)}">
+    <div class="apx-head">
+      <span class="apx-ico" style="background:${AP_COLORS[a.color]||AP_COLORS.blue}">${a.icon?`<img src="${esc(imgUrl(a.icon))}" alt="" onerror="this.remove()">`:""}<i>${esc(apInit(a.name))}</i></span>
+      <div class="apx-t"><h2>${esc(a.name)}</h2>${a.short?`<p>${esc(a.short)}</p>`:""}<div class="apx-meta">${a.internal&&!solo?`<span class="apx-tag">ภายใน · ทีมและช่าง</span>`:""}${esc(meta)}</div></div>
+    </div>
+    <div class="apx-get">
+      ${have.length?btn(main,true)+(have.length>1?`<div class="apx-others"><span>อุปกรณ์อื่น</span>${have.filter(p=>p!==main).map(p=>btn(p,false)).join("")}</div>`:""):`<div class="ap-none">ยังไม่มีไฟล์ให้ดาวน์โหลด</div>`}
+      ${dev&&have.length&&!a[dev]?`<p class="apx-note">ยังไม่มีเวอร์ชันสำหรับ ${esc(AP_PLAT[dev].l)}</p>`:""}
+    </div>
+    ${a.desc||(a.images||[]).length?`<div class="apx-desc">${a.desc?`<div class="ap-desc-t">${linkify(a.desc).replace(/\n/g,"<br>")}</div>`:""}${(a.images||[]).length?`<div class="apx-shots">${(a.images||[]).map(im=>`<img src="${esc(imgUrl(im))}" alt="ภาพหน้าจอ ${esc(a.name)}" loading="lazy" data-zoom="${esc(imgUrl(im))}" data-label="${esc(a.name)}">`).join("")}</div>`:""}</div>`:""}
+    ${notes.length||man||clips?`<div class="apx-more">
+      ${notes.length?`<details ${notes.length<=3?"open":""}><summary>มีอะไรใหม่${a.version?" ในเวอร์ชัน "+esc(a.version):""}</summary><ul>${notes.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></details>`:""}
+      ${man?`<section><h3>คู่มือ</h3><div class="apx-list">${man}</div></section>`:""}
+      ${clips?`<section><h3>คลิปสอน</h3><div class="apx-list">${clips}</div></section>`:""}
+    </div>`:""}
+    <div class="apx-foot"><button class="apx-share" data-ap-copy="${esc(apLink(a.id)+(a.internal&&S.AP&&S.AP.team?"&team="+encodeURIComponent(S.AP.team):""))}">คัดลอกลิงก์หน้าโหลดของแอปนี้</button></div>
+  </article>`;
 }
 function viewAppsPublic(){
   const P=S.AP||(S.AP={apps:[],plat:"all",q:"",only:(new URLSearchParams(location.search).get("app")||""),team:(new URLSearchParams(location.search).get("team")||""),dev:apDev(),loaded:false});
@@ -3257,14 +3318,17 @@ function viewAppsPublic(){
   const q=P.q.trim().toLowerCase(); const list=[...P.apps].sort((a,b)=>(b.internal?1:0)-(a.internal?1:0)).filter(a=>!P.only||a.id===P.only).filter(a=>P.plat==="all"||a[P.plat]).filter(a=>!q||(a.name+" "+(a.short||"")+" "+(a.notes||"")).toLowerCase().includes(q));
   const android=list.some(a=>a.android)&&(P.plat==="all"||P.plat==="android");
   const onlyApp=P.only?P.apps.find(a=>a.id===P.only):null;
-  return `<div class="ap-hero"><div class="wrap"><h1>${onlyApp?esc(onlyApp.name):esc(P.title||"โหลดแอป ดูคู่มือ และคลิปสอน — ครบในที่เดียว")}</h1><p>${onlyApp?esc(onlyApp.short||"ดาวน์โหลด คู่มือ และคลิปสอนของแอปนี้"):"เลือกอุปกรณ์ที่ใช้ แต่ละแอปแยกเป็น 3 ส่วน: ① ดาวน์โหลด ② คู่มือ ③ คลิปสอน"}</p>
-    ${P.only?"":`<div class="ap-chips">${[["all","ทั้งหมด"],["android","Android"],["ios","iPhone / iPad"],["windows","Windows"],["mac","Mac"]].map(([k,l])=>`<button class="ap-chip ${P.plat===k?"on":""}" data-ap-plat="${k}">${l}</button>`).join("")}<label class="search" style="margin-left:auto;max-width:300px;background:#1A1E25;border-color:#3A4152;color:#fff"><input id="ap-q" placeholder="ค้นหาแอป / รุ่นเครื่อง" value="${esc(P.q)}" autocomplete="off" style="color:#fff"></label>${P.line?`<a class="btn small" href="${esc(P.line)}" target="_blank" rel="noopener" style="background:#06C755;color:#fff;border-color:#06C755">ติดต่อซัพพอร์ต LINE</a>`:""}</div>`}</div></div>
-   <div class="wrap" style="display:grid;gap:18px;padding-top:16px">
+  return `<div class="apx-hero" ${P.only&&onlyApp?"hidden":""}><div class="wrap">
+    <h1>${onlyApp?esc(onlyApp.name):esc(P.title||"ดาวน์โหลดแอป EasyPrint")}</h1>
+    <p>${onlyApp?esc(onlyApp.short||"ดาวน์โหลด คู่มือ และคลิปสอนของแอปนี้"):(P.dev?`ปุ่มสีเข้มคือไฟล์สำหรับ ${AP_PLAT[P.dev].l} ที่คุณใช้อยู่`:"เลือกแอป แล้วกดดาวน์โหลดตามอุปกรณ์ที่ใช้")}</p>
+    ${P.only?"":`<div class="apx-bar"><div class="apx-seg" role="group" aria-label="เลือกอุปกรณ์">${[["all","ทั้งหมด"],["android","Android"],["ios","iPhone / iPad"],["windows","Windows"],["mac","Mac"]].map(([k,l])=>`<button class="${P.plat===k?"on":""}" data-ap-plat="${k}" aria-pressed="${P.plat===k}">${l}</button>`).join("")}</div>
+      <label class="search apx-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ap-q" type="search" placeholder="ค้นหาแอป" value="${esc(P.q)}" autocomplete="off" aria-label="ค้นหาแอป"></label>
+      ${P.line?`<a class="btn" href="${esc(P.line)}" target="_blank" rel="noopener">ติดต่อซัพพอร์ตทาง LINE</a>`:""}</div>`}</div></div>
+   <div class="wrap apx-wrap" ${P.only&&onlyApp?`style="padding-top:24px"`:""}>
     ${S.admin?`<div class="hint" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">กำลังดูแบบลูกค้า <button class="btn small" data-ap-admin>ไปหน้าจัดการแอป (หลังบ้าน)</button><button class="btn small" data-copy="${esc(S.url+"?v=apps")}">คัดลอกลิงก์หน้านี้</button></div>`:""}
-    ${P.isTeam?`<div class="hint" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-color:var(--accent)">🔒 <b>โหมดทีม/ช่าง</b> — หน้านี้มีแอปภายใน ${P.apps.filter(a=>a.internal).length} ตัว ที่ลูกค้าไม่เห็น · อย่าส่งลิงก์นี้ให้ลูกค้า</div>`:P.team&&P.loaded?`<div class="hint">ลิงก์ทีมไม่ถูกต้องหรือหมดอายุ — แสดงเฉพาะแอปสำหรับลูกค้า</div>`:""}
-    ${P.only?``:P.dev&&P.plat==="all"?`<div class="hint" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">ตรวจพบว่าคุณเปิดจาก <b>${AP_PLAT[P.dev].l}</b> — ปุ่มที่ใช้กับเครื่องคุณได้จะเป็นสีน้ำเงิน <button class="btn small" data-ap-plat="${P.dev}">ดูเฉพาะของ ${AP_PLAT[P.dev].l}</button></div>`:""}
-    ${list.length?`${P.only?"":`<div class="ap-jump">${list.map((a,i)=>`<a href="#app-${esc(a.id)}">${i+1} · ${esc(a.name.replace(/^EasyPrint\s+/i,""))}</a>`).join("")}</div>`}`+list.map((a,i)=>apCard(a,i+1,P.dev)).join(""):`<div class="empty">${P.only?"ไม่พบแอปนี้ หรือลิงก์ถูกปิดแล้ว — ติดต่อทีม EasyPrint เพื่อขอลิงก์ใหม่":"ไม่พบแอปที่ตรงกับเงื่อนไข"}</div>`}
-    ${android?`<div class="sec" style="padding:14px 18px"><b>ติดตั้ง APK บน Android ไม่ได้?</b><div class="soft" style="margin-top:4px">ตั้งค่า › ความปลอดภัย › อนุญาตให้ติดตั้งจากแหล่งที่ไม่รู้จัก (เปิดให้เบราว์เซอร์ที่ใช้โหลด) แล้วกดไฟล์ที่โหลดอีกครั้ง · ยังไม่ได้ ทักไลน์ซัพพอร์ตพร้อมแจ้งรุ่นมือถือ</div></div>`:""}
+    ${P.isTeam?`<div class="hint" style="border-color:var(--accent)"><b>โหมดทีมและช่าง</b> · หน้านี้มีแอปภายใน ${P.apps.filter(a=>a.internal).length} ตัวที่ลูกค้าไม่เห็น อย่าส่งลิงก์นี้ให้ลูกค้า</div>`:P.team&&P.loaded?`<div class="hint">ลิงก์ทีมไม่ถูกต้องหรือหมดอายุ แสดงเฉพาะแอปสำหรับลูกค้า</div>`:""}
+    ${list.length?`<div class="apx-grid ${list.length===1?"one":""}">${list.map((a,i)=>apCard(a,i+1,P.dev)).join("")}</div>`:`<div class="empty">${P.only?"ไม่พบแอปนี้ หรือลิงก์ถูกปิดแล้ว — ติดต่อทีม EasyPrint เพื่อขอลิงก์ใหม่":"ไม่พบแอปที่ตรงกับเงื่อนไข"}</div>`}
+    ${android?`<details class="apx-help"><summary>ติดตั้งไฟล์ APK บน Android ไม่ได้</summary><ol><li>เปิด ตั้งค่า แล้วเข้า ความปลอดภัย</li><li>อนุญาตให้ติดตั้งจากแหล่งที่ไม่รู้จัก ให้เบราว์เซอร์ที่ใช้ดาวน์โหลด</li><li>กลับมากดไฟล์ที่ดาวน์โหลดอีกครั้ง</li></ol><p>ยังติดตั้งไม่ได้ ให้ทักไลน์ซัพพอร์ตพร้อมแจ้งรุ่นมือถือ</p></details>`:""}
     <div style="height:30px"></div></div>`;
 }
 function viewApps(){
