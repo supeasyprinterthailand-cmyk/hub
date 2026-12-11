@@ -753,6 +753,7 @@ function render(){
     <button class="btn ${S.route.v==="fixes"?"primary":""}" data-go="fixes">แก้ปัญหาด่วน</button>
     <button class="btn ${S.route.v==="warranty"?"primary":""}" data-go="warranty">ประกัน</button>
     <button class="btn ${S.route.v==="apps"?"primary":""}" data-go="apps">โหลดแอป</button>
+    <a class="btn" href="exam/" style="text-decoration:none;color:inherit">ข้อสอบ</a>
     <button class="theme-btn" data-theme-toggle title="สลับธีมสว่าง/มืด" aria-label="สลับธีม">${document.documentElement.getAttribute("data-theme")==="dark"?"☀":"☾"}</button>
     ${S.canEdit?`<button class="btn ${S.admin?"admin-on":""}" id="adminToggle">${S.admin?"กำลังแก้ไข · ปิด":"หลังบ้าน"}</button>`:""}
   </div></header>
