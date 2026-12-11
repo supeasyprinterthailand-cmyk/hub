@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ข้อสอบ EasyPrint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<title>หลังบ้านข้อสอบ EasyPrint</title>
+<meta name="robots" content="noindex">
+<style>
+/* VOICE: แบบทดสอบพนักงาน จริงจังแต่เป็นมิตร
+   IDEA: กระดาษคำตอบของศูนย์ฝึกอบรม บนพื้นสีฟ้าแบรนด์ EasyPrint
+   PICTURE: ตัวข้อสอบเองคือภาพหลัก พร้อมแถบความคืบหน้า
+   COLOUR and TYPE: น้ำเงิน EasyPrint #0b4fc4 / ฟ้า #22a6e6 / ขาว, Prompt + Sarabun
+   LAYOUT: คอลัมน์เดียว 760px, การ์ดข้อสอบเรียงลงมา, แถบสรุปผลท้ายหน้า */
+:root{color-scheme:light dark;--bg:light-dark(#eaf4fd,#081526);--card:light-dark(#fff,#0f2340);--ink:light-dark(#0c1d33,#e6f0fb);--mut:light-dark(#4d6380,#9fb5cf);--line:light-dark(#d3e3f4,#1f3a5f);--blue:light-dark(#0b4fc4,#5b9bff);--sky:#22a6e6;--ok:light-dark(#0d7a43,#4fd68f);--bad:light-dark(#c0322b,#ff7a72);--sel:light-dark(#e6efff,#183764)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,.btn,.num{font-family:Prompt,Sarabun,sans-serif}
+header{background:linear-gradient(120deg,#0b4fc4,#1c86dc 70%,#22a6e6);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px) 70px}
+.wrap{max-width:760px;margin:0 auto}
+.brand{font:600 15px Prompt,sans-serif;opacity:.9;margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:60ch;opacity:.95}
+main{padding:0 max(5vw,16px) 60px;margin-top:-46px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:16px;box-shadow:0 6px 20px rgb(11 79 196/.08)}
+label.f{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{width:100%;font:16px Sarabun,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+input[type=text]:focus{outline:3px solid var(--sky);outline-offset:1px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--mut);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:6px}
+.track{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--sky));transition:width .3s}
+.bar small{display:block;margin-top:4px;color:var(--mut);font-size:14px}
+.q{scroll-margin-top:70px}
+.qh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.code{display:inline-block;font:600 12px Prompt,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+.qh p{margin:4px 0 0;font-weight:600;font-size:18px;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--sky)}
+.opt input{margin:5px 0 0;width:18px;height:18px;flex:none;accent-color:var(--blue)}
+.opt:has(input:checked){background:var(--sel);border-color:var(--blue)}
+.opt:has(input:focus-visible){outline:3px solid var(--sky)}
+.done .opt{cursor:default}
+.mark{margin-top:10px;font-weight:600;font-size:15px}
+.mark.ok{color:var(--ok)}.mark.bad{color:var(--bad)}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.btn{font-size:17px;font-weight:600;border:0;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.warn{color:var(--bad);font-size:15px;margin:0}
+#result{display:none;text-align:center}
+#result h2{font-size:22px;margin:0 0 4px}
+.score{font:700 clamp(48px,10vw,72px)/1 Prompt,sans-serif;color:var(--blue);margin:8px 0}
+.grade{font-weight:600;font-size:18px;margin:0 0 14px}
+#result pre{text-align:start;white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font:15px/1.5 Sarabun,sans-serif;margin:14px 0}
+#result .actions{justify-content:center}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.cat{display:flex;gap:14px;align-items:center;text-align:start;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:96px}
+.cat:hover{border-color:var(--sky)}.cat:focus-visible{outline:3px solid var(--sky)}
+.cat[aria-pressed=true]{border-color:var(--blue);background:var(--sel)}
+.cat svg{flex:none;width:52px;height:52px}
+.cat b{display:block;font:600 19px Prompt,sans-serif}.cat small{color:var(--mut);font-size:14px}
+#exam{display:none}
+.chip{display:inline-block;font:600 13px Prompt,sans-serif;background:var(--sel);color:var(--blue);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+footer{color:var(--mut);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+.cat .ic{flex:none;width:52px;height:52px}
+.loading{color:var(--mut);padding:10px 0}
+.foot a{color:var(--mut)}
+
+.wrap{max-width:1100px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{font:600 15px Prompt,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.stat{background:var(--bg);border-radius:12px;padding:14px}
+.stat b{display:block;font:700 28px/1.1 Prompt,sans-serif;color:var(--blue)}
+.stat small{color:var(--mut);font-size:14px}
+.stat h3{margin:0 0 8px;font:600 16px Prompt,sans-serif}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px}
+.kv span:nth-child(even){font-weight:600;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px Prompt,sans-serif;color:var(--mut);position:sticky;top:0;background:var(--card)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--sel)}
+.scroll{max-height:65vh;overflow:auto}
+input,select,textarea{font:15px Sarabun,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:40px}
+textarea{width:100%;min-height:70px;resize:vertical}
+.btn.sm{font-size:14px;padding:7px 14px;min-height:36px;border-radius:9px}
+.btn.red{background:var(--bad)}
+.tag{display:inline-block;font:600 12px Prompt,sans-serif;border-radius:6px;padding:1px 7px;background:var(--sel);color:var(--blue)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.tag.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}.tag.off{background:var(--line);color:var(--mut)}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden;min-width:80px}.meter i{display:block;height:100%;background:var(--bad)}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(760px,96vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.3)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dlg{padding:20px;display:grid;gap:10px}
+.dlg h2{margin:0;font-size:20px}
+.opt-ed{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+.mut{color:var(--mut);font-size:14px}
+.ans-ok{color:var(--ok);font-weight:600}.ans-bad{color:var(--bad);font-weight:600}
+#app{display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:99}
+</style></head><body>
+<header><div class="wrap">
+<p class="brand"><a href="./" style="color:inherit;text-decoration:none">← หน้าสอบ</a> · <a href="../" style="color:inherit;text-decoration:none">ศูนย์ข้อมูลสินค้า</a></p>
+<h1>หลังบ้านข้อสอบ</h1><p>ดูสถิติ ผลสอบรายคน ข้อที่คนตอบผิดบ่อย แก้ข้อสอบ และตั้งค่าหมวด</p>
+</div></header>
+<main><div class="wrap">
+<section class="card" id="login"><form id="lf" class="row"><input type="password" id="pw" placeholder="รหัสหลังบ้าน (รหัสเดียวกับหลังบ้าน hub)" style="flex:1;min-width:220px" autocomplete="current-password"><button class="btn">เข้าสู่ระบบ</button></form><p class="warn" id="lerr" hidden></p></section>
+<div id="app">
+<div class="tabs" id="tabs"></div>
+<section class="card" id="view"></section>
+</div>
+</div></main>
+<dialog id="dlg"></dialog>
+<script>
+const API="https://script.google.com/macros/s/AKfycbz6zesxp1fKOTvfhJwSLwuHYQRwfpYlewhpw3Bo8K5Y3kpTE2SvsFycEwda_saa0TFYUQ/exec";
+async function run(fn,...args){let r;try{r=await fetch(API,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args})})}catch(e){throw new Error("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้")}
+ let j;try{j=await r.json()}catch(e){throw new Error("เซิร์ฟเวอร์ตอบผิดรูปแบบ")}if(!j.ok)throw new Error(j.error||"ไม่สำเร็จ");return j.result}
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let PW='',D=null,TAB='over',F={cat:'',q:'',range:'30',pool:'',act:''};
+const L='ABCD',POOLS={T:'จอ (ซัพพอร์ต)',P:'เครื่องพิมพ์ (ซัพพอร์ต)',G:'ความรู้สินค้า (ทั่วไป)',Q:'เทสสินค้า/QC'};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+const fmt=ts=>{try{return new Date(ts).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ts}};
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const catName=id=>(D.cfg.find(c=>c.id===id)||{}).name||id;
+try{PW=sessionStorage.getItem('ep-pw')||''}catch(e){}
+$('lf').addEventListener('submit',async e=>{e.preventDefault();login($('pw').value)});
+async function login(pw){if(!pw)return;$('lerr').hidden=true;try{D=await run('examAdmin',pw);PW=pw;try{sessionStorage.setItem('ep-pw',pw)}catch(e){}$('login').style.display='none';$('app').style.display='block';draw()}catch(e){$('lerr').hidden=false;$('lerr').textContent=e.message}}
+if(PW)login(PW);
+async function act(fn,...a){try{D=await run(fn,PW,...a);draw();return true}catch(e){alert(e.message);return false}}
+function results(){let r=D.results.slice();if(F.range!=='all'){const t=Date.now()-Number(F.range)*864e5;r=r.filter(x=>Date.parse(x.ts)>=t)}if(F.cat)r=r.filter(x=>x.cat===F.cat);if(F.q){const q=F.q.toLowerCase();r=r.filter(x=>String(x.name).toLowerCase().includes(q))}return r.reverse()}
+const bankMap=()=>Object.fromEntries(D.bank.map(b=>[String(b.id),b]));
+function filters(withName){return `<div class="row" style="margin-bottom:12px"><select data-f="range">${[['7','7 วันล่าสุด'],['30','30 วันล่าสุด'],['90','90 วันล่าสุด'],['all','ทั้งหมด']].map(([v,t])=>`<option value="${v}"${F.range===v?' selected':''}>${t}</option>`).join('')}</select><select data-f="cat"><option value="">ทุกหมวด</option>${D.cfg.map(c=>`<option value="${esc(c.id)}"${F.cat===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>${withName?`<input data-f="q" placeholder="ค้นหาชื่อ" value="${esc(F.q)}">`:''}</div>`}
+function draw(){
+ const tabs=[['over','ภาพรวม'],['res','ผลสอบรายคน ('+D.results.length+')'],['hard','ข้อที่ผิดบ่อย'],['bank','ข้อสอบ ('+D.bank.length+')'],['cfg','ตั้งค่าหมวด']];
+ $('tabs').innerHTML=tabs.map(([k,t])=>`<button data-tab="${k}" class="${TAB===k?'on':''}">${t}</button>`).join('')+`<span style="flex:1"></span><button data-act="reload">โหลดใหม่</button>`;
+ $('view').innerHTML=({over:vOver,res:vRes,hard:vHard,bank:vBank,cfg:vCfg})[TAB]();
+ const inp=$('view').querySelector('[data-f="q"]');if(inp&&document.activeElement===document.body&&F.q){inp.focus();inp.setSelectionRange(99,99)}
+}
+function vOver(){const r=results();const by={};r.forEach(x=>(by[x.cat]=by[x.cat]||[]).push(x));
+ const card=(t,a)=>{const n=a.length,p=a.filter(x=>Number(x.pass)).length,avg=n?Math.round(a.reduce((s,x)=>s+Number(x.pct),0)/n):0,people=new Set(a.map(x=>String(x.name).trim())).size,tm=n?Math.round(a.reduce((s,x)=>s+Number(x.seconds),0)/n):0;
+  return `<div class="stat"><h3>${esc(t)}</h3><b>${n}</b><small>ครั้งที่สอบ · ${people} คน</small><div class="kv" style="margin-top:8px"><span>คะแนนเฉลี่ย</span><span>${avg}%</span><span>สอบผ่าน</span><span>${n?Math.round(100*p/n):0}% (${p}/${n})</span><span>เวลาเฉลี่ย</span><span>${mmss(tm)} นาที</span></div></div>`};
+ const best={};r.forEach(x=>{const k=String(x.name).trim()+'|'+x.cat;if(!best[k]||Number(x.score)>Number(best[k].score))best[k]=x});
+ const fails=Object.values(best).filter(x=>!Number(x.pass));
+ return filters(false)+`<div class="grid">${card('ทุกหมวด',r)}${D.cfg.map(c=>card(c.name,by[c.id]||[])).join('')}</div>
+ <h2 style="font-size:18px;margin:20px 0 8px">ยังไม่ผ่าน (ดูจากคะแนนดีที่สุดของแต่ละคน) · ${fails.length} คน</h2>
+ ${fails.length?`<div class="scroll"><table><tr><th>ชื่อ</th><th>หมวด</th><th>คะแนนดีสุด</th><th>สอบล่าสุด</th></tr>${fails.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(catName(x.cat))}</td><td>${x.score}/${x.total}</td><td>${fmt(x.ts)}</td></tr>`).join('')}</table></div>`:'<p class="mut">ไม่มี</p>'}`}
+function vRes(){const r=results();
+ return filters(true)+`<div class="row" style="margin-bottom:8px"><span class="mut">${r.length} รายการ · กดแถวเพื่อดูคำตอบรายข้อ</span><span style="flex:1"></span><button class="btn sm ghost" data-act="csv">ดาวน์โหลด Excel (CSV)</button></div>
+ <div class="scroll"><table><tr><th>วันที่</th><th>ชื่อ</th><th>หมวด</th><th>คะแนน</th><th>ผล</th><th>เวลา</th></tr>${r.map(x=>`<tr class="click" data-sid="${esc(x.sid)}"><td>${fmt(x.ts)}</td><td>${esc(x.name)}</td><td>${esc(catName(x.cat))}</td><td>${x.score}/${x.total} (${x.pct}%)</td><td>${Number(x.pass)?'<span class="tag ok">ผ่าน</span>':'<span class="tag bad">ไม่ผ่าน</span>'}</td><td>${mmss(Number(x.seconds))}</td></tr>`).join('')}</table></div>`}
+function qStats(){const r=results(),st={};r.forEach(x=>{String(x.codes||'').split(',').filter(Boolean).forEach(c=>{(st[c]=st[c]||{n:0,w:0,pick:[0,0,0,0]}).n++});String(x.wrong||'').split(',').filter(Boolean).forEach(c=>{if(st[c])st[c].w++});let a={};try{a=JSON.parse(x.answers||'{}')}catch(e){}Object.keys(a).forEach(c=>{if(st[c]&&a[c]>=0&&a[c]<4)st[c].pick[a[c]]++})});return st}
+function vHard(){const st=qStats(),B=bankMap();const list=Object.keys(st).filter(c=>B[c]).map(c=>Object.assign({c,rate:st[c].w/st[c].n},st[c])).sort((a,b)=>b.rate-a.rate||b.n-a.n);
+ return filters(false)+`<p class="mut">ข้อที่ถูกสุ่มออกสอบแล้วคนตอบผิดเยอะ ใช้ดูว่าเรื่องไหนต้องสอนเพิ่ม หรือโจทย์กำกวมเกินไป · กดเพื่อแก้ข้อ</p>
+ <div class="scroll"><table><tr><th>ข้อ</th><th>โจทย์</th><th>ออกสอบ</th><th>ผิด</th><th></th><th>คนเลือก A/B/C/D</th></tr>${list.map(x=>{const b=B[x.c];return `<tr class="click" data-edit="${esc(x.c)}"><td><b>${esc(x.c)}</b></td><td>${esc(b.q)}</td><td>${x.n}</td><td>${Math.round(x.rate*100)}%</td><td><div class="meter"><i style="width:${Math.round(x.rate*100)}%"></i></div></td><td>${x.pick.map((p,i)=>i===Number(b.answer)?`<span class="ans-ok">${L[i]}:${p}</span>`:`${L[i]}:${p}`).join(' ')}</td></tr>`}).join('')||'<tr><td colspan="6" class="mut">ยังไม่มีผลสอบในช่วงนี้</td></tr>'}</table></div>`}
+function vBank(){let b=D.bank.slice();if(F.pool)b=b.filter(x=>String(x.id)[0]===F.pool);if(F.act)b=b.filter(x=>(String(x.active)!=='0')===(F.act==='1'));if(F.q){const q=F.q.toLowerCase();b=b.filter(x=>(x.id+' '+x.q+' '+x.a+' '+x.b+' '+x.c+' '+x.d).toLowerCase().includes(q))}
+ const st=qStats();
+ return `<div class="row" style="margin-bottom:12px"><select data-f="pool"><option value="">ทุกคลัง</option>${Object.entries(POOLS).map(([k,t])=>`<option value="${k}"${F.pool===k?' selected':''}>${k} · ${t}</option>`).join('')}</select><select data-f="act"><option value="">ทั้งเปิดและปิด</option><option value="1"${F.act==='1'?' selected':''}>เปิดใช้</option><option value="0"${F.act==='0'?' selected':''}>ปิดใช้</option></select><input data-f="q" placeholder="ค้นหาโจทย์/รหัส" value="${esc(F.q)}"><span style="flex:1"></span><button class="btn sm" data-act="new">+ เพิ่มข้อใหม่</button></div>
+ <p class="mut">${b.length} ข้อ · ตัวอักษรแรกของรหัสคือคลัง (T จอ · P เครื่องพิมพ์ซัพพอร์ต · G ความรู้สินค้า · Q เทสสินค้า) หมวดสอบดึงข้อตามคลังที่ตั้งไว้ในแท็บ "ตั้งค่าหมวด"</p>
+ <div class="scroll"><table><tr><th>รหัส</th><th>โจทย์</th><th>เฉลย</th><th>สถานะ</th><th>ผิด</th></tr>${b.map(x=>{const s=st[x.id];return `<tr class="click" data-edit="${esc(x.id)}"><td><b>${esc(x.id)}</b></td><td>${esc(x.q)}</td><td>${L[Number(x.answer)]||'?'}. ${esc(x[['a','b','c','d'][Number(x.answer)]]||'')}</td><td>${String(x.active)==='0'?'<span class="tag off">ปิดใช้</span>':'<span class="tag ok">เปิด</span>'}</td><td>${s?Math.round(100*s.w/s.n)+'% ('+s.n+')':'-'}</td></tr>`}).join('')}</table></div>`}
+function vCfg(){const cnt={};D.bank.filter(x=>String(x.active)!=='0').forEach(x=>{const p=String(x.id)[0];cnt[p]=(cnt[p]||0)+1});
+ return `<p class="mut">ตั้งชื่อหมวด เปิด/ปิดสอบ จำนวนข้อที่สุ่มจากแต่ละคลัง และเกณฑ์ผ่าน · คลังที่เปิดใช้ตอนนี้: ${Object.entries(cnt).map(([k,n])=>`${k} ${n} ข้อ`).join(' · ')}</p>
+ <div id="cfgs" style="display:grid;gap:12px">${D.cfg.map((c,i)=>cfgRow(c,i)).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn sm ghost" data-act="addcat">+ เพิ่มหมวด</button><span style="flex:1"></span><button class="btn" data-act="savecfg">บันทึกตั้งค่าหมวด</button></div>`}
+function cfgRow(c,i){const mix=Object.entries(c.mix||{}).map(([k,n])=>k+':'+n).join(' ');
+ return `<div class="stat" data-ci="${i}"><div class="row"><label><input type="checkbox" data-k="open" ${String(c.open)!=='0'?'checked':''}> เปิดสอบ</label><input data-k="name" value="${esc(c.name)}" placeholder="ชื่อหมวด" style="flex:2;min-width:200px"><input data-k="id" value="${esc(c.id)}" placeholder="รหัสหมวด" style="width:110px" title="รหัสหมวด (ภาษาอังกฤษ)"><button class="btn sm red" type="button" data-act="delcat" data-i="${i}">ลบหมวด</button></div>
+ <div class="row" style="margin-top:8px"><input data-k="desc" value="${esc(c.desc||'')}" placeholder="คำอธิบายใต้ชื่อ" style="flex:2;min-width:220px"><label class="mut">สุ่มจากคลัง <input data-k="mix" value="${esc(mix)}" placeholder="เช่น Q:12 G:8" style="width:140px"></label><label class="mut">ผ่าน ≥ <input data-k="pass" type="number" min="0" value="${Number(c.pass)||0}" style="width:70px"> ข้อ</label><label class="mut">ลำดับ <input data-k="order" type="number" value="${Number(c.order)||i+1}" style="width:60px"></label><label class="mut">สี <input data-k="color" type="color" value="${esc(c.color||'#0b4fc4')}" style="width:50px;padding:2px"></label><select data-k="icon"><option value="printer"${c.icon!=='screen'?' selected':''}>ไอคอนเครื่องพิมพ์</option><option value="screen"${c.icon==='screen'?' selected':''}>ไอคอนจอ</option></select></div></div>`}
+function readCfg(){return [...document.querySelectorAll('#cfgs [data-ci]')].map(el=>{const g=k=>el.querySelector(`[data-k="${k}"]`);const mix={};String(g('mix').value).toUpperCase().split(/[\s,]+/).forEach(p=>{const m=p.match(/^([A-Z]):(\d+)$/);if(m)mix[m[1]]=Number(m[2])});
+ return {id:g('id').value.trim(),name:g('name').value.trim(),desc:g('desc').value.trim(),mix,pass:Number(g('pass').value)||0,open:g('open').checked?1:0,order:Number(g('order').value)||0,color:g('color').value,icon:g('icon').value}})}
+function nextId(p){let n=0;D.bank.forEach(x=>{if(String(x.id)[0]===p)n=Math.max(n,parseInt(String(x.id).slice(1))||0)});return p+String(n+1).padStart(2,'0')}
+function editQ(id){const isNew=!id,x=isNew?{id:nextId(F.pool||'G'),q:'',a:'',b:'',c:'',d:'',answer:0,explain:'',active:'1'}:bankMap()[id];const d=$('dlg');
+ d.innerHTML=`<form class="dlg" method="dialog" id="qf"><h2>${isNew?'เพิ่มข้อใหม่':'แก้ไขข้อ '+esc(x.id)}</h2>
+ ${isNew?`<label class="mut">คลัง <select id="qpool">${Object.entries(POOLS).map(([k,t])=>`<option value="${k}"${x.id[0]===k?' selected':''}>${k} · ${t}</option>`).join('')}</select> รหัส <input id="qid" value="${esc(x.id)}" style="width:90px"></label>`:''}
+ <label class="mut">โจทย์<textarea id="qq">${esc(x.q)}</textarea></label>
+ <div class="mut">ตัวเลือก (เลือกวงกลมหน้าข้อที่ถูก) · หน้าสอบจะสลับลำดับตัวเลือกให้เอง</div>
+ ${['a','b','c','d'].map((k,i)=>`<div class="opt-ed"><input type="radio" name="qa" value="${i}" ${Number(x.answer)===i?'checked':''} aria-label="ตัวเลือก ${L[i]} ถูก"><input id="q${k}" value="${esc(x[k])}" placeholder="ตัวเลือก ${L[i]}"></div>`).join('')}
+ <label class="mut">คำอธิบายเฉลย (เห็นเฉพาะหลังบ้าน)<textarea id="qe">${esc(x.explain)}</textarea></label>
+ <label><input type="checkbox" id="qact" ${String(x.active)!=='0'?'checked':''}> เปิดใช้ (ให้สุ่มออกสอบ)</label>
+ <p class="warn" id="qerr" hidden></p>
+ <div class="row"><button class="btn" type="button" id="qsave">บันทึก</button><button class="btn ghost" value="cancel">ยกเลิก</button><span style="flex:1"></span>${isNew?'':`<button class="btn red sm" type="button" id="qdel">ลบข้อนี้</button>`}</div></form>`;
+ d.showModal();
+ if(isNew)$('qpool').onchange=e=>{$('qid').value=nextId(e.target.value)};
+ $('qsave').onclick=async()=>{const row={id:isNew?$('qid').value.trim().toUpperCase():x.id,q:$('qq').value.trim(),a:$('qa').value.trim(),b:$('qb').value.trim(),c:$('qc').value.trim(),d:$('qd').value.trim(),answer:Number((d.querySelector('input[name=qa]:checked')||{}).value),explain:$('qe').value.trim(),active:$('qact').checked?'1':'0'};
+  if(isNew&&bankMap()[row.id]){$('qerr').hidden=false;$('qerr').textContent='รหัสนี้มีอยู่แล้ว';return}
+  $('qsave').disabled=true;$('qsave').textContent='กำลังบันทึก…';try{D=await run('examSaveQ',PW,row);d.close();draw();toast('บันทึกแล้ว')}catch(e){$('qerr').hidden=false;$('qerr').textContent=e.message;$('qsave').disabled=false;$('qsave').textContent='บันทึก'}};
+ if(!isNew)$('qdel').onclick=async e=>{if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='กดอีกครั้งเพื่อยืนยันลบ';return}d.close();if(await act('examDeleteQ',x.id))toast('ลบแล้ว')};
+}
+function showRes(sid){const x=D.results.find(r=>r.sid===sid);if(!x)return;const B=bankMap();let a={};try{a=JSON.parse(x.answers||'{}')}catch(e){}const d=$('dlg');
+ d.innerHTML=`<div class="dlg"><h2>${esc(x.name)} · ${x.score}/${x.total} ${Number(x.pass)?'<span class="tag ok">ผ่าน</span>':'<span class="tag bad">ไม่ผ่าน</span>'}</h2><p class="mut" style="margin:0">${esc(catName(x.cat))} · ${fmt(x.ts)} · ใช้เวลา ${mmss(Number(x.seconds))} นาที</p>
+ <div class="scroll" style="max-height:60vh"><table>${String(x.codes).split(',').filter(Boolean).map((c,i)=>{const b=B[c]||{},g=a[c],ok=Number(g)===Number(b.answer);return `<tr><td>${i+1}<br><b>${esc(c)}</b></td><td>${esc(b.q||'(ข้อนี้ถูกลบไปแล้ว)')}<br><span class="${ok?'ans-ok':'ans-bad'}">ตอบ ${g>=0?L[g]+'. '+esc(b[['a','b','c','d'][g]]||''):'-'}</span>${ok?'':`<br><span class="mut">ที่ถูก ${L[Number(b.answer)]||'?'}. ${esc(b[['a','b','c','d'][Number(b.answer)]]||'')}</span>`}</td></tr>`}).join('')}</table></div>
+ <div class="row"><button class="btn" onclick="this.closest('dialog').close()">ปิด</button><span style="flex:1"></span><button class="btn red sm" id="rdel">ลบผลสอบนี้</button></div></div>`;
+ d.showModal();$('rdel').onclick=async e=>{if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='กดอีกครั้งเพื่อยืนยันลบ';return}d.close();if(await act('examDeleteResult',sid))toast('ลบผลสอบแล้ว')};
+}
+function csv(){const r=results(),B=bankMap(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[['วันที่','ชื่อ','หมวด','คะแนน','เต็ม','เปอร์เซ็นต์','ผล','เวลา(วินาที)','ข้อที่ผิด']].concat(r.map(x=>[fmt(x.ts),x.name,catName(x.cat),x.score,x.total,x.pct,Number(x.pass)?'ผ่าน':'ไม่ผ่าน',x.seconds,x.wrong]));
+ const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ผลสอบ-EasyPrint.csv';a.click()}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab],[data-act],[data-edit],[data-sid]');if(!t||t.closest('dialog'))return;
+ if(t.dataset.tab){TAB=t.dataset.tab;F.q='';draw();return}
+ if(t.dataset.edit){editQ(t.dataset.edit);return}
+ if(t.dataset.sid){showRes(t.dataset.sid);return}
+ const a=t.dataset.act;
+ if(a==='reload'){t.textContent='กำลังโหลด…';await act('examAdmin');toast('อัปเดตแล้ว')}
+ else if(a==='csv')csv();
+ else if(a==='new')editQ(null);
+ else if(a==='addcat'){D.cfg=readCfg().concat([{id:'new'+(D.cfg.length+1),name:'หมวดใหม่',desc:'',mix:{G:20},pass:16,open:0,order:D.cfg.length+1,color:'#0b4fc4',icon:'printer'}]);draw()}
+ else if(a==='delcat'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='กดอีกครั้งเพื่อลบ';return}const c=readCfg();c.splice(Number(t.dataset.i),1);D.cfg=c;draw();toast('ลบหมวดแล้ว กด "บันทึกตั้งค่าหมวด" เพื่อยืนยัน')}
+ else if(a==='savecfg'){t.disabled=true;t.textContent='กำลังบันทึก…';if(await act('examSaveCfg',readCfg()))toast('บันทึกตั้งค่าหมวดแล้ว')}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.f;if(k){F[k]=e.target.value;draw()}});
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.f==='q'){F.q=e.target.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{draw();const i=$('view').querySelector('[data-f="q"]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}});
+</script>
+</body></html>
