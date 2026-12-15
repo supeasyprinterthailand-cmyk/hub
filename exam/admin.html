@@ -112,7 +112,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <h1>หลังบ้านข้อสอบ</h1><p>ดูสถิติ ผลสอบรายคน ข้อที่คนตอบผิดบ่อย แก้ข้อสอบ และตั้งค่าหมวด</p>
 </div></header>
 <main><div class="wrap">
-<section class="card" id="login"><form id="lf" class="row"><input type="password" id="pw" placeholder="รหัสหลังบ้าน (รหัสเดียวกับหลังบ้าน hub)" style="flex:1;min-width:220px" autocomplete="current-password"><button class="btn">เข้าสู่ระบบ</button></form><p class="warn" id="lerr" hidden></p></section>
+<section class="card" id="login"><form id="lf" class="row"><input type="password" id="pw" placeholder="รหัสหลังบ้านข้อสอบ" style="flex:1;min-width:220px" autocomplete="off"><button class="btn">เข้าสู่ระบบ</button></form><p class="warn" id="lerr" hidden></p></section>
 <div id="app">
 <div class="tabs" id="tabs"></div>
 <section class="card" id="view"></section>
@@ -131,10 +131,8 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 const fmt=ts=>{try{return new Date(ts).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ts}};
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const catName=id=>(D.cfg.find(c=>c.id===id)||{}).name||id;
-try{PW=sessionStorage.getItem('ep-pw')||''}catch(e){}
 $('lf').addEventListener('submit',async e=>{e.preventDefault();login($('pw').value)});
-async function login(pw){if(!pw)return;$('lerr').hidden=true;try{D=await run('examAdmin',pw);PW=pw;try{sessionStorage.setItem('ep-pw',pw)}catch(e){}$('login').style.display='none';$('app').style.display='block';draw()}catch(e){$('lerr').hidden=false;$('lerr').textContent=e.message}}
-if(PW)login(PW);
+async function login(pw){if(!pw)return;$('lerr').hidden=true;try{D=await run('examAdmin',pw);PW=pw;$('pw').value=''$('login').style.display='none';$('app').style.display='block';draw()}catch(e){$('lerr').hidden=false;$('lerr').textContent=e.message}}
 async function act(fn,...a){try{D=await run(fn,PW,...a);draw();return true}catch(e){alert(e.message);return false}}
 function results(){let r=D.results.slice();if(F.range!=='all'){const t=Date.now()-Number(F.range)*864e5;r=r.filter(x=>Date.parse(x.ts)>=t)}if(F.cat)r=r.filter(x=>x.cat===F.cat);if(F.lv)r=r.filter(x=>String(lvOf(x))===F.lv);if(F.q){const q=F.q.toLowerCase();r=r.filter(x=>String(x.name).toLowerCase().includes(q))}return r.reverse()}
 const bankMap=()=>Object.fromEntries(D.bank.map(b=>[String(b.id),b]));

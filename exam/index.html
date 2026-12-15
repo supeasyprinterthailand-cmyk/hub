@@ -113,7 +113,7 @@ footer{color:var(--mut);font-size:14px;text-align:center}
 <p class="warn" id="cMsg" hidden></p>
 </section>
 </div>
-<footer class="foot">ข้อมูลอ้างอิงจากโบรชัวร์ คู่มือ และศูนย์ข้อมูลสินค้า EasyPrint · ผลสอบถูกบันทึกให้หัวหน้าทีมอัตโนมัติ · <a href="admin.html">หลังบ้าน</a></footer>
+<footer class="foot">ข้อมูลอ้างอิงจากโบรชัวร์ คู่มือ และศูนย์ข้อมูลสินค้า EasyPrint · ผลสอบถูกบันทึกให้หัวหน้าทีมอัตโนมัติ</footer>
 </div></main>
 <script>
 const API="https://script.google.com/macros/s/AKfycbz6zesxp1fKOTvfhJwSLwuHYQRwfpYlewhpw3Bo8K5Y3kpTE2SvsFycEwda_saa0TFYUQ/exec";
@@ -125,7 +125,7 @@ const ICON={screen:c=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><r
 keybox:c=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="6" width="32" height="40" rx="5" fill="${c}"/><rect x="15" y="11" width="22" height="20" rx="3" fill="#fff"/><g fill="${c}"><circle cx="20" cy="16" r="2"/><circle cx="26" cy="16" r="2"/><circle cx="32" cy="16" r="2"/><circle cx="20" cy="21" r="2"/><circle cx="26" cy="21" r="2"/><circle cx="32" cy="21" r="2"/><circle cx="20" cy="26" r="2"/><circle cx="26" cy="26" r="2"/><circle cx="32" cy="26" r="2"/></g><circle cx="26" cy="38" r="4" fill="#fbbf24"/></svg>`,
 scanner:c=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M10 8h24a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-8l-4 18a3 3 0 0 1-3 2h-4a2 2 0 0 1-2-2.5L17 28h-7a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="${c}"/><rect x="40" y="12" width="8" height="12" rx="2" fill="#22a6e6"/><path d="M44 26v14M47 29v8M41 29v8" stroke="#ef4444" stroke-width="2"/></svg>`,
 printer:c=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="16" width="36" height="22" rx="4" fill="${c}"/><rect x="14" y="6" width="24" height="12" rx="2" fill="#22a6e6"/><rect x="14" y="32" width="24" height="16" fill="#fff" stroke="${c}" stroke-width="2"/><path d="M18 38h16M18 43h10" stroke="${c}" stroke-width="2"/></svg>`};
-let CATS=[],LVN={1:'ง่าย',2:'กลาง',3:'ยาก',4:'ยากมาก'},level=3,cat=null,EX=null,t0=0,done=false,started=false,summary='';
+let CATS=[],LVN={1:'ง่าย',2:'กลาง',3:'ยาก',4:'ยากมาก'},level=0,cat=null,EX=null,t0=0,done=false,started=false,summary='';
 const nm=$('nm'),swarn=$('swarn'),f=$('f'),warn=$('warn');
 function showWarn(el,t){el.hidden=false;el.textContent=t}
 async function load(){
@@ -137,11 +137,12 @@ async function load(){
 }
 function drawLv(){const c=CATS.find(x=>x.id===cat),d={1:'ความรู้พื้นฐาน',2:'ต้องจำรายละเอียด',3:'ข้อหลอกเยอะ',4:'สับหลอกหลายชั้น'};
  $('lv').innerHTML=[1,2,3,4].map(L=>`<button type="button" data-lv="${L}" aria-pressed="${L===level}">${esc(LVN[L])}<small>${c&&c.levels?`${c.levels[L]} ข้อในคลัง`:d[L]}</small></button>`).join('');
- $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{level=+b.dataset.lv;drawLv()})}
+ $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{level=+b.dataset.lv;swarn.hidden=true;drawLv()})}
 load();
 $('start').addEventListener('click',async()=>{
  if(!nm.value.trim()){showWarn(swarn,'กรุณากรอกชื่อก่อน');nm.focus();return}
  if(!cat){showWarn(swarn,'กรุณาเลือกหมวดที่จะสอบ');return}
+ if(!level){showWarn(swarn,'กรุณาเลือกระดับความยากก่อนเริ่มสอบ');$('lv').scrollIntoView({behavior:'smooth',block:'center'});return}
  const b=$('start');b.disabled=true;b.textContent='กำลังสุ่มข้อสอบ…';
  try{EX=await run("examStart",nm.value.trim(),cat,level)}catch(e){showWarn(swarn,e.message);b.disabled=false;b.textContent='เริ่มทำข้อสอบ';return}
  f.innerHTML=EX.qs.map((q,i)=>`<fieldset class="card q" id="q${i}" style="border:1px solid var(--line);margin:0 0 16px"><div class="qh"><span class="num">${i+1}</span><p>${esc(q.q)}<span class="code">${esc(q.code)}</span></p></div><div class="opts">${shuffle([0,1,2,3]).map(o=>`<label class="opt"><input type="radio" name="a${i}" value="${o}"><span>${esc(q.o[o])}</span></label>`).join('')}</div><div class="mark" id="m${i}"></div></fieldset>`).join('');
