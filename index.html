@@ -561,6 +561,7 @@ details.wr.sub>summary{font-size:15px}
 .apx-help ol{margin:0 0 8px;padding-left:20px;color:var(--muted)}.apx-help p{margin:0 0 12px;color:var(--muted)}
 
 body.ap-solo header.top{display:none}
+.deep-hl{outline:3px solid #f59e0b!important;outline-offset:2px;background:rgba(251,191,36,.22)!important;border-radius:8px;animation:deepPulse 1.2s ease-in-out 3}@keyframes deepPulse{50%{outline-color:#fde68a}}
 </style>
 </head><body>
 <div id="app"></div>
@@ -3438,6 +3439,22 @@ document.addEventListener("click",ev=>{
 
 /* ---------- boot ---------- */
 setRoute(new URLSearchParams(location.search).get("v")||"");
+/* ลิงก์ตรงจุด (ใช้จากหน้าข้อสอบ): ?v=p-รุ่น&t=แท็บ&hl=ข้อความ1|ข้อความ2 → เปิดแท็บนั้นแล้วไฮไลต์หัวข้อ */
+const DEEP=(()=>{ const q=new URLSearchParams(location.search), t=q.get("t"), hl=q.get("hl"); return (t||hl)?{t, hl:(hl||"").split("|").map(x=>x.trim()).filter(Boolean), until:Date.now()+15000, scrolled:false}:null; })();
+if(DEEP&&DEEP.t) S.tab=DEEP.t;
+function deepHL(){
+  if(!DEEP||!DEEP.hl.length||Date.now()>DEEP.until||S.loading) return;
+  const app=$("#app"); if(!app) return;
+  const nz=x=>String(x||"").replace(/\s+/g," ").trim().toLowerCase();
+  let first=null;
+  DEEP.hl.forEach(h=>{ const H=nz(h); if(!H) return;
+    const els=[...app.querySelectorAll("th,td,summary,li,p,span,b,strong,h3,h4,div,dt,dd")].filter(e=>nz(e.textContent).includes(H));
+    const leaf=els.filter(e=>!els.some(o=>o!==e&&e.contains(o)));
+    leaf.slice(0,2).forEach(e=>{ const box=e.closest("tr")||e.closest("details")||e.closest("li")||e; const d=e.closest("details"); if(d) d.open=true; box.classList.add("deep-hl"); if(!first) first=box; });
+  });
+  if(first&&!DEEP.scrolled){ DEEP.scrolled=true; setTimeout(()=>first.scrollIntoView({behavior:"smooth",block:"center"}),120); }
+}
+{ const _render=render; render=function(){ const r=_render.apply(this,arguments); setTimeout(deepHL,80); return r; }; }
 /* แสดงข้อมูลที่จำไว้ในเครื่องก่อน (เปิดติดทันที) แล้วค่อยดึงของใหม่จากเซิร์ฟเวอร์ */
 try{ const c=JSON.parse(localStorage.getItem("ep-data")||"null"); if(c&&c.cats){ applyData(c); S.loading=false; S.stale=true; } }catch(e){}
 render();
