@@ -136,35 +136,48 @@ const nm=$('nm'),swarn=$('swarn'),f=$('f'),warn=$('warn');
 function showWarn(el,t){el.hidden=false;el.textContent=t}
 /* ประเภทสินค้า = ข้อใหญ่ ให้เลือกก่อน แล้วค่อยเลือกชุดข้อสอบในประเภทนั้น */
 const GROUPS=[
- {id:'label',name:'เครื่องพิมพ์ใบปะหน้า / สติ๊กเกอร์ความร้อน',desc:'ES-9900 · 9910 · 9920 · 9950 · 9960 · IH90 · EL-9250 · Aimo D520',icon:'printer',color:'#0b4fc4',items:[['printer','label'],['general','label'],['test','label']]},
- {id:'receipt',name:'เครื่องพิมพ์ใบเสร็จ · ลิ้นชักเก็บเงิน',desc:'TM58-P2 · ES-5841 · 5852 · 8803 · 8804 · 8805 · XP-C300H · กระดาษใบเสร็จ',icon:'printer',color:'#15803d',items:[['printer','receipt'],['general','receipt'],['test','receipt']]},
- {id:'ribbon',name:'เครื่องพิมพ์ริบบอน (Thermal Transfer)',desc:'TT8000 · TSC 4T520 · ริบบอน · สติ๊กเกอร์',icon:'ribbon',color:'#be123c',items:[['ribbon',null],['printer','ribbon'],['general','ribbon'],['test','ribbon']]},
- {id:'signage',name:'จอโฆษณาดิจิทัล',desc:'DSS · ELD · SAM · LedArt · Cloud',icon:'screen',color:'#7c3aed',items:[['screen',null]]},
- {id:'scanner',name:'เครื่องสแกนบาร์โค้ด',desc:'ES-200U/W · ES-300U · SN500 · SN800 · SN900PRO',icon:'scanner',color:'#7c3aed',items:[['scanner',null]]},
- {id:'easylife',name:'Easylife · Smart Key Box',desc:'SKB-100 · SKB-232 · SKB-300Plus · SKB-510',icon:'keybox',color:'#0f766e',items:[['easylife',null]]}];
+ {id:'label',name:'เครื่องพิมพ์สติ๊กเกอร์ความร้อน',desc:'ใบปะหน้า · ES-99xx · IH90 · EL-9250 · Aimo D520 · ริบบอน TT8000 / TSC',icon:'printer',color:'#0b4fc4',prods:['label','ribbon','tt8000','tsc','rsup']},
+ {id:'receipt',name:'เครื่องพิมพ์ใบเสร็จความร้อน',desc:'TM58-P2 · ES-5841 · 5852 · 8803 · 8804 · 8805 · XP-C300H',icon:'printer',color:'#15803d',prods:['receipt']},
+ {id:'scanner',name:'เครื่องสแกนบาร์โค้ด',desc:'ES-200U/W · ES-300U · SN500 · SN800 · SN900PRO',icon:'scanner',color:'#7c3aed',prods:['sc200','sc300','sn500','sn800','sn900']},
+ {id:'banknote',name:'เครื่องนับธนบัตร',icon:'printer',color:'#b45309',prods:['banknote']},
+ {id:'detector',name:'เครื่องตรวจธนบัตร',icon:'printer',color:'#b45309',prods:['detector']},
+ {id:'coin',name:'เครื่องนับเหรียญ',icon:'printer',color:'#b45309',prods:['coin']},
+ {id:'drawer',name:'ลิ้นชักเก็บเงิน',desc:'ES-CD330 · ES-CD335 · CD-405 · ES-CD410',icon:'printer',color:'#15803d',prods:['drawer']},
+ {id:'idcard',name:'เครื่องอ่านบัตรอเนกประสงค์',icon:'printer',color:'#0f766e',prods:['idcard']},
+ {id:'shredder',name:'เครื่องทำลายเอกสาร',icon:'printer',color:'#475569',prods:['shredder']},
+ {id:'port',name:'อุปกรณ์แปลงพอร์ต',icon:'printer',color:'#475569',prods:['port']},
+ {id:'pos',name:'เครื่องขายหน้าร้าน',icon:'screen',color:'#0b4fc4',prods:['pos']},
+ {id:'eld10',name:'ป้ายโฆษณาดิจิทัลอัจฉริยะ',desc:'ELD-10 · ELD-10PLUS · ELD-10PRO',icon:'screen',color:'#7c3aed',prods:['eld10']},
+ {id:'eldlcd',name:'จอแสดงผลดิจิทัล LCD Digital Signage',desc:'ELD-24PLUS · 24PRO · 27PRO · 43PRO · 50PRO · LedArt · Cloud',icon:'screen',color:'#7c3aed',prods:['eldlcd','sgen']},
+ {id:'dss',name:'จอโฆษณาดิจิทัล',desc:'DSS-43UD · 43SF · 50SF · 55SF · SAM · LedArt · Cloud',icon:'screen',color:'#7c3aed',prods:['dss','sam','sgen']},
+ {id:'queue',name:'เครื่องเรียกคิว Quesystem',icon:'screen',color:'#0b4fc4',prods:['queue']},
+ {id:'skb',name:'กล่องเก็บกุญแจอัจฉริยะ (Smart Key Box)',desc:'SKB-100 · SKB-232 · SKB-300Plus · SKB-510',icon:'keybox',color:'#0f766e',prods:['skb100','skb232','skb300','skb510']},
+ {id:'tablet',name:'Tablet Android',icon:'screen',color:'#475569',prods:['tablet']},
+ {id:'paper',name:'กระดาษสติ๊กเกอร์',icon:'printer',color:'#475569',prods:['paper']},
+ {id:'easylife',name:'EasyLife',desc:'การใช้งาน · OTP · บริการ',icon:'keybox',color:'#0f766e',prods:['kgen']}];
 let G=[],grp=null,item=null;
 const short=n=>{const i=String(n).lastIndexOf('·');return i>=0?n.slice(i+1).trim():n};
 async function load(){
  try{const I=await run("examInfo");CATS=I.cats;if(I.levelNames)LVN=I.levelNames}catch(e){$('pick').innerHTML=`<p class="warn">${esc(e.message)} <button class="btn ghost" type="button" onclick="load()">ลองใหม่</button></p>`;return}
  if(!CATS.length){$('pick').innerHTML='<p class="loading">ตอนนี้ยังไม่เปิดสอบหมวดใด</p>';return}
- const cOf=id=>CATS.find(c=>c.id===id),used={};
- G=GROUPS.map(g=>Object.assign({},g,{items:g.items.map(([ci,pi])=>{const c=cOf(ci);if(!c)return null;const pp=pi&&(c.prods||[]).find(x=>x.id===pi);if(pi&&!pp)return null;used[ci]=1;return{cat:c,prod:pi,n:pp?pp.n:Object.values(c.levels||{}).reduce((x,y)=>x+y,0),total:pp?pp.total:c.total,levels:pp?pp.levels:c.levels}}).filter(Boolean)})).filter(g=>g.items.length);
- CATS.filter(c=>!used[c.id]).forEach(c=>G.push({id:'c-'+c.id,name:c.name,desc:c.desc,icon:c.icon,color:c.color,items:[{cat:c,prod:null,n:Object.values(c.levels||{}).reduce((x,y)=>x+y,0),total:c.total,levels:c.levels}]}));
- $('pick').innerHTML=G.map(g=>`<button class="cat" type="button" data-g="${esc(g.id)}" aria-pressed="false">${(ICON[g.icon]||ICON.printer)(esc(g.color||'#0b4fc4'))}<span><b>${esc(g.name)}</b><small>${esc(g.desc||'')} · ${g.items.length>1?g.items.length+' ชุดข้อสอบ':g.items[0].n+' ข้อในคลัง'}</small></span></button>`).join('');
- $('pick').querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{grp=G.find(g=>g.id===b.dataset.g);$('pick').querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));swarn.hidden=true;item=grp.items.length===1?grp.items[0]:null;applyItem();drawSets()}));
+ const sum=(ps,k)=>ps.reduce((n,p)=>n+(p[k]||0),0),lvs=ps=>{const o={};[1,2,3,4].forEach(L=>o[L]=ps.reduce((n,p)=>n+((p.levels||{})[L]||0),0));return o};
+ G=GROUPS.map(g=>Object.assign({},g,{items:CATS.map(c=>{const ps=(c.prods||[]).filter(p=>g.prods.includes(p.id)&&p.n>0);if(!ps.length)return null;const want=Math.max(c.total,...(c.prods||[]).map(p=>p.total||0));const own=(c.prods||[]).every(p=>g.prods.includes(p.id));return{cat:c,ps,prod:ps.map(p=>p.id).join(','),own,n:sum(ps,'n'),total:Math.min(want,sum(ps,'n')),levels:lvs(ps)}}).filter(Boolean)}));
+ const tagged={};GROUPS.forEach(g=>g.prods.forEach(p=>tagged[p]=1));
+ CATS.forEach(c=>{const ps=(c.prods||[]).filter(p=>!tagged[p.id]&&p.n>0);if(ps.length)G.push({id:'c-'+c.id,name:c.name+' · อื่น ๆ',desc:c.desc,icon:c.icon,color:c.color,items:[{cat:c,ps,prod:ps.map(p=>p.id).join(','),own:false,n:sum(ps,'n'),total:Math.min(c.total,sum(ps,'n')),levels:lvs(ps)}]})});
+ $('pick').innerHTML=G.map(g=>{const n=g.items.reduce((x,i)=>x+i.n,0);return `<button class="cat" type="button" data-g="${esc(g.id)}" aria-pressed="false"${n?'':' disabled style="opacity:.55;cursor:not-allowed"'}>${(ICON[g.icon]||ICON.printer)(esc(g.color||'#0b4fc4'))}<span><b>${esc(g.name)}</b><small>${esc(g.desc||'')}${g.desc?' · ':''}${n?(g.items.length>1?g.items.length+' ชุดข้อสอบ · ':'')+n+' ข้อในคลัง':'ยังไม่มีข้อสอบ'}</small></span></button>`}).join('');
+ $('pick').querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;grp=G.find(g=>g.id===b.dataset.g);$('pick').querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));swarn.hidden=true;item=grp.items.length===1?grp.items[0]:null;applyItem();drawSets()}));
  drawLv();
 }
-function applyItem(){cat=item?item.cat.id:null;prod=item&&item.prod?item.prod:'';level=0;drawPd();drawLv()}
+function applyItem(){cat=item?item.cat.id:null;prod=item&&item.ps.length===1?item.prod:'';level=0;drawPd();drawLv()}
 function drawSets(){const many=grp&&grp.items.length>1;$('setsBox').hidden=!many;if(!many)return;
- $('sets').innerHTML=grp.items.map((it,i)=>`<button type="button" data-i="${i}" aria-pressed="${it===item}">${esc(it.prod?short(it.cat.name):'ชุดเฉพาะทาง · '+it.cat.name)}<small>${(it.prod&&it.cat.id==='printer')?'แก้ปัญหาเชิงลึก · ':esc(it.cat.desc?it.cat.desc+' · ':'')}${it.n} ข้อในคลัง · สอบ ${it.total} ข้อ</small></button>`).join('');
+ $('sets').innerHTML=grp.items.map((it,i)=>`<button type="button" data-i="${i}" aria-pressed="${it===item}">${esc(it.own?'ชุดเฉพาะทาง · '+it.cat.name:short(it.cat.name))}<small>${it.cat.id==='printer'?'แก้ปัญหาเชิงลึก · ':(it.own?'':esc(it.cat.desc?it.cat.desc+' · ':''))}${it.n} ข้อในคลัง · สอบ ${it.total} ข้อ</small></button>`).join('');
  $('sets').querySelectorAll('button').forEach(b=>b.onclick=()=>{item=grp.items[+b.dataset.i];swarn.hidden=true;applyItem();drawSets()})}
-function drawPd(){const c=item&&!item.prod?item.cat:null,P=c?(c.prods||[]):[];const need=P.length>1;$('pdBox').hidden=!need;
- if(!need){if(c&&!prod)prod='all';return}
+function drawPd(){const P=item?item.ps:[];const need=P.length>1;$('pdBox').hidden=!need;if(!need)return;
  $('pdT').textContent=(grp&&grp.items.length>1?'3':'2')+'. เลือกรุ่น / หัวข้อ';
- const all={id:'all',name:'รวมทุกรุ่น',total:c.total,n:item.n};
+ const all={id:item.prod,name:'รวมทุกรุ่น / ทุกหัวข้อ',total:item.total,n:item.n};
  $('pd').innerHTML=[all].concat(P).map(p=>`<button type="button" data-pd="${esc(p.id)}" aria-pressed="${p.id===prod}">${esc(p.name)}<small>${p.n} ข้อในคลัง · สอบ ${p.total} ข้อ</small></button>`).join('');
  $('pd').querySelectorAll('button').forEach(b=>b.onclick=()=>{prod=b.dataset.pd;swarn.hidden=true;level=0;drawPd();drawLv()})}
-function drawLv(){const c0=item,pp=item&&!item.prod&&prod&&prod!=='all'&&(item.cat.prods||[]).find(x=>x.id===prod),c=pp||c0,d={1:'ความรู้พื้นฐาน',2:'ต้องจำรายละเอียด',3:'ข้อหลอกเยอะ',4:'สับหลอกหลายชั้น'};
+function drawLv(){const c0=item,pp=item&&prod&&item.ps.find(x=>x.id===prod),c=pp||c0,d={1:'ความรู้พื้นฐาน',2:'ต้องจำรายละเอียด',3:'ข้อหลอกเยอะ',4:'สับหลอกหลายชั้น'};
  $('lvT').textContent=(grp?(1+(grp.items.length>1?1:0)+($('pdBox').hidden?0:1)+1)+'. ':'')+'เลือกระดับความยาก';
  $('lv').innerHTML=[1,2,3,4].map(L=>`<button type="button" data-lv="${L}" aria-pressed="${L===level}">${esc(LVN[L])}<small>${c&&c.levels?`${c.levels[L]} ข้อในคลัง`:d[L]}</small></button>`).join('');
  $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{level=+b.dataset.lv;swarn.hidden=true;drawLv()})}
