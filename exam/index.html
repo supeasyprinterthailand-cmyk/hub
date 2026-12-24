@@ -75,6 +75,7 @@ footer{color:var(--mut);font-size:14px;text-align:center}
 @media(max-width:520px){.lv{grid-template-columns:repeat(2,1fr)}}
 .lv button{font:600 16px Prompt,sans-serif;padding:12px 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:56px}
 .lv button small{display:block;font:400 13px Sarabun,sans-serif;color:var(--mut)}
+.pd{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}.pd button{font:600 15px Prompt,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:52px;text-align:left}.pd button small{display:block;font:400 13px Sarabun,sans-serif;color:var(--mut)}.pd button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}.pd button[aria-pressed=true] small{color:#e6f0fb}.pd .hint{grid-column:1/-1;color:var(--mut);margin:0}
 .lv button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}.lv button[aria-pressed=true] small{color:#e6f0fb}
 .src{display:inline-block;margin-top:6px;font-weight:600;font-size:15px;color:var(--blue)}
 #wrongList a{color:var(--blue)}
@@ -92,6 +93,8 @@ footer{color:var(--mut);font-size:14px;text-align:center}
 <input type="text" id="nm" autocomplete="name" placeholder="พิมพ์ชื่อของคุณ">
 <p class="f" style="font-weight:600;margin:18px 0 0">เลือกหมวดที่จะสอบ</p>
 <div class="pick" id="pick"><p class="loading">กำลังโหลดหมวดข้อสอบ…</p></div>
+<p class="f" style="font-weight:600;margin:18px 0 0">เลือกโปรดัก (สินค้า) ที่จะสอบ</p>
+<div class="pd" id="pd"><p class="hint">เลือกหมวดก่อน แล้วจะขึ้นรายการโปรดักให้เลือก</p></div>
 <p class="f" style="font-weight:600;margin:18px 0 0">เลือกระดับความยาก</p>
 <div class="lv" id="lv"></div>
 <div class="meta" id="meta"><span>ส่งได้ครั้งเดียว ห้ามรีเฟรชระหว่างทำ</span></div>
@@ -126,31 +129,37 @@ ribbon:c=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y=
 keybox:c=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="6" width="32" height="40" rx="5" fill="${c}"/><rect x="15" y="11" width="22" height="20" rx="3" fill="#fff"/><g fill="${c}"><circle cx="20" cy="16" r="2"/><circle cx="26" cy="16" r="2"/><circle cx="32" cy="16" r="2"/><circle cx="20" cy="21" r="2"/><circle cx="26" cy="21" r="2"/><circle cx="32" cy="21" r="2"/><circle cx="20" cy="26" r="2"/><circle cx="26" cy="26" r="2"/><circle cx="32" cy="26" r="2"/></g><circle cx="26" cy="38" r="4" fill="#fbbf24"/></svg>`,
 scanner:c=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M10 8h24a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-8l-4 18a3 3 0 0 1-3 2h-4a2 2 0 0 1-2-2.5L17 28h-7a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="${c}"/><rect x="40" y="12" width="8" height="12" rx="2" fill="#22a6e6"/><path d="M44 26v14M47 29v8M41 29v8" stroke="#ef4444" stroke-width="2"/></svg>`,
 printer:c=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="16" width="36" height="22" rx="4" fill="${c}"/><rect x="14" y="6" width="24" height="12" rx="2" fill="#22a6e6"/><rect x="14" y="32" width="24" height="16" fill="#fff" stroke="${c}" stroke-width="2"/><path d="M18 38h16M18 43h10" stroke="${c}" stroke-width="2"/></svg>`};
-let CATS=[],LVN={1:'ง่าย',2:'กลาง',3:'ยาก',4:'ยากมาก'},level=0,cat=null,EX=null,t0=0,done=false,started=false,summary='';
+let CATS=[],LVN={1:'ง่าย',2:'กลาง',3:'ยาก',4:'ยากมาก'},level=0,cat=null,prod='',EX=null,t0=0,done=false,started=false,summary='';
 const nm=$('nm'),swarn=$('swarn'),f=$('f'),warn=$('warn');
 function showWarn(el,t){el.hidden=false;el.textContent=t}
 async function load(){
  try{const I=await run("examInfo");CATS=I.cats;if(I.levelNames)LVN=I.levelNames}catch(e){$('pick').innerHTML=`<p class="warn">${esc(e.message)} <button class="btn ghost" type="button" onclick="load()">ลองใหม่</button></p>`;return}
  if(!CATS.length){$('pick').innerHTML='<p class="loading">ตอนนี้ยังไม่เปิดสอบหมวดใด</p>';return}
  $('pick').innerHTML=CATS.map(c=>`<button class="cat" type="button" data-cat="${esc(c.id)}" aria-pressed="false">${(ICON[c.icon]||ICON.printer)(esc(c.color||'#0b4fc4'))}<span><b>${esc(c.name)}</b><small>${esc(c.desc)}${c.desc?' · ':''}${c.total} ข้อ · ผ่าน ${c.pass} ข้อขึ้นไป</small></span></button>`).join('');
- $('pick').querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;$('pick').querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));swarn.hidden=true;drawLv()}));drawLv();
+ $('pick').querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;$('pick').querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));swarn.hidden=true;prod='';drawPd();drawLv()}));drawPd();drawLv();
  const pre=new URLSearchParams(location.search).get('cat');if(pre){const b=$('pick').querySelector(`[data-cat="${CSS.escape(pre)}"]`);if(b)b.click()}
 }
-function drawLv(){const c=CATS.find(x=>x.id===cat),d={1:'ความรู้พื้นฐาน',2:'ต้องจำรายละเอียด',3:'ข้อหลอกเยอะ',4:'สับหลอกหลายชั้น'};
+function drawPd(){const c=CATS.find(x=>x.id===cat);if(!c){return}
+ const P=c.prods||[];if(P.length===1&&!prod)prod=P[0].id;
+ const all={id:'all',name:'รวมทุกโปรดัก',total:c.total,n:Object.values(c.levels||{}).reduce((a,b)=>a+b,0)};
+ $('pd').innerHTML=[all].concat(P.length>1?P:[]).map(p=>`<button type="button" data-pd="${esc(p.id)}" aria-pressed="${p.id===prod}">${esc(p.name)}<small>${p.n} ข้อในคลัง · สอบ ${p.total} ข้อ</small></button>`).join('');
+ $('pd').querySelectorAll('button').forEach(b=>b.onclick=()=>{prod=b.dataset.pd;swarn.hidden=true;drawPd();drawLv()})}
+function drawLv(){const c0=CATS.find(x=>x.id===cat),pp=c0&&prod&&prod!=='all'&&(c0.prods||[]).find(x=>x.id===prod),c=pp||c0,d={1:'ความรู้พื้นฐาน',2:'ต้องจำรายละเอียด',3:'ข้อหลอกเยอะ',4:'สับหลอกหลายชั้น'};
  $('lv').innerHTML=[1,2,3,4].map(L=>`<button type="button" data-lv="${L}" aria-pressed="${L===level}">${esc(LVN[L])}<small>${c&&c.levels?`${c.levels[L]} ข้อในคลัง`:d[L]}</small></button>`).join('');
  $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{level=+b.dataset.lv;swarn.hidden=true;drawLv()})}
 load();
 $('start').addEventListener('click',async()=>{
  if(!nm.value.trim()){showWarn(swarn,'กรุณากรอกชื่อก่อน');nm.focus();return}
  if(!cat){showWarn(swarn,'กรุณาเลือกหมวดที่จะสอบ');return}
+ if(!prod){showWarn(swarn,'กรุณาเลือกโปรดักที่จะสอบ (หรือ "รวมทุกโปรดัก")');$('pd').scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!level){showWarn(swarn,'กรุณาเลือกระดับความยากก่อนเริ่มสอบ');$('lv').scrollIntoView({behavior:'smooth',block:'center'});return}
  const b=$('start');b.disabled=true;b.textContent='กำลังสุ่มข้อสอบ…';
- try{EX=await run("examStart",nm.value.trim(),cat,level)}catch(e){showWarn(swarn,e.message);b.disabled=false;b.textContent='เริ่มทำข้อสอบ';return}
+ try{EX=await run("examStart",nm.value.trim(),cat,level,prod)}catch(e){showWarn(swarn,e.message);b.disabled=false;b.textContent='เริ่มทำข้อสอบ';return}
  f.innerHTML=EX.qs.map((q,i)=>`<fieldset class="card q" id="q${i}" style="border:1px solid var(--line);margin:0 0 16px"><div class="qh"><span class="num">${i+1}</span><p>${esc(q.q)}<span class="code">${esc(q.code)}</span></p></div><div class="opts">${shuffle([0,1,2,3]).map(o=>`<label class="opt"><input type="radio" name="a${i}" value="${o}"><span>${esc(q.o[o])}</span></label>`).join('')}</div><div class="mark" id="m${i}"></div></fieldset>`).join('');
  nm.disabled=true;$('setup').style.display='none';$('exam').style.display='block';started=true;t0=Date.now();prog();window.scrollTo({top:0});
 });
 function answers(){return EX.qs.map((_,i)=>{const c=f.querySelector(`input[name=a${i}]:checked`);return c?+c.value:null})}
-function prog(){const n=answers().filter(v=>v!==null).length,N=EX.qs.length;$('fill').style.width=(n/N*100)+'%';$('prog').textContent=`${EX.name} · ระดับ${EX.levelName||''} · ตอบแล้ว ${n} / ${N} ข้อ`}
+function prog(){const n=answers().filter(v=>v!==null).length,N=EX.qs.length;$('fill').style.width=(n/N*100)+'%';$('prog').textContent=`${EX.name} · ${EX.prodName||''} · ระดับ${EX.levelName||''} · ตอบแล้ว ${n} / ${N} ข้อ`}
 f.addEventListener('change',prog);
 window.addEventListener('beforeunload',e=>{if(started&&!done){e.preventDefault();e.returnValue=''}});
 $('send').addEventListener('click',async()=>{
@@ -161,10 +170,10 @@ $('send').addEventListener('click',async()=>{
  let R;try{R=await run("examSubmit",EX.sid,ans,Math.round((Date.now()-t0)/1000))}catch(e){showWarn(warn,e.message+' (คำตอบยังอยู่ กดส่งใหม่ได้)');b.disabled=false;b.textContent='ส่งคำตอบ';return}
  done=true;document.body.classList.add('done');f.querySelectorAll('input').forEach(x=>x.disabled=true);
  const wrong=[];R.items.forEach((it,i)=>{const card=$('q'+i),m=$('m'+i);card.classList.add(it.ok?'ok':'bad');m.className='mark '+(it.ok?'ok':'bad');m.textContent=it.ok?'✓ ถูก':'✗ ผิด';if(!it.ok){wrong.push(`ข้อ ${i+1} (${it.code})`);if(it.src){const a=document.createElement('a');a.className='src';a.href=it.src;a.target='_blank';a.rel='noopener';a.textContent='อ่านข้อมูลที่ใช้ออกข้อสอบข้อนี้ →';m.after(a)}}});
- $('rCat').textContent='หมวด'+R.catName+' · ระดับ'+(R.levelName||'');$('rName').textContent=R.name;$('rScore').textContent=`${R.score} / ${R.total}`;
+ $('rCat').textContent='หมวด'+R.catName+(R.prodName?' · '+R.prodName:'')+' · ระดับ'+(R.levelName||'');$('rName').textContent=R.name;$('rScore').textContent=`${R.score} / ${R.total}`;
  $('rGrade').textContent=`${R.pct}% · ${R.pass?'ผ่านเกณฑ์':`ยังไม่ผ่านเกณฑ์ (ต้องได้ ${R.need} ข้อขึ้นไป)`}`;
  const m=Math.floor(R.seconds/60),sec=String(R.seconds%60).padStart(2,'0'),t=new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
- summary=`ผลข้อสอบ EasyPrint\nหมวด: ${R.catName} · ระดับ${R.levelName||''}\nชื่อ: ${R.name}\nคะแนน: ${R.score}/${R.total} (${R.pct}%) ${R.pass?'ผ่าน':'ไม่ผ่าน'}\nใช้เวลา: ${m}:${sec} นาที\nข้อที่ผิด: ${wrong.length?wrong.join(', '):'ไม่มี'}\nส่งเมื่อ: ${t}`;
+ summary=`ผลข้อสอบ EasyPrint\nหมวด: ${R.catName}${R.prodName?' · '+R.prodName:''} · ระดับ${R.levelName||''}\nชื่อ: ${R.name}\nคะแนน: ${R.score}/${R.total} (${R.pct}%) ${R.pass?'ผ่าน':'ไม่ผ่าน'}\nใช้เวลา: ${m}:${sec} นาที\nข้อที่ผิด: ${wrong.length?wrong.join(', '):'ไม่มี'}\nส่งเมื่อ: ${t}`;
  $('rText').textContent=summary;
  const W=R.items.map((it,i)=>[it,i]).filter(([it])=>!it.ok&&it.src);$('wrongList').innerHTML=W.length?'<h3 style="font-size:17px;margin:6px 0">ทบทวนข้อที่ผิด</h3>'+W.map(([it,i])=>`<div><a href="#q${i}">ข้อ ${i+1} (${esc(it.code)})</a> · <a href="${esc(it.src)}" target="_blank" rel="noopener">เปิดข้อมูลอ้างอิง →</a></div>`).join(''):'';$('submitBox').style.display='none';const res=$('result');res.style.display='block';res.scrollIntoView({behavior:'smooth'});
 });
